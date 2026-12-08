@@ -1155,6 +1155,17 @@ textarea {
   resize: vertical;
 }
 
+/* iOS Safari zooms the page into any focused field under 16px and never zooms back
+   out. Touch screens only, so desktop keeps its compact sizing. !important because
+   component rules (.setting-control input, .meal-quick input, ...) out-rank this. */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
 /* Onboarding form. Deliberately still one linear form rather than the Profile page's
    two-column dashboard — it's a one-time flow, and a settings layout with empty
    targets and no logged weight reads badly. It just wears the same clothes: card

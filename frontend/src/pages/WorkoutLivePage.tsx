@@ -37,6 +37,7 @@ function toExercisePayload(e: ExerciseEntryOut) {
           note: e.last_time.note,
         }
       : null,
+    progression: e.progression ?? null,
     target: e.target
       ? {
           sets: e.target.sets,

@@ -16,6 +16,13 @@
             button, select, input, textarea {
         font: inherit;
       }
+      /* iOS Safari zooms the page into any focused field under 16px and doesn't zoom
+         back out — on a phone that's every weight/reps tap. Touch screens only, so
+         the compact desktop sizing below stays as designed. !important because the
+         per-field rules (e.g. input[type="number"]) out-rank this selector. */
+      @media (pointer: coarse) {
+        input, select, textarea { font-size: 16px !important; }
+      }
       /* Self-contained by design: apps get no external network unless the resource
          declares CSP domains. Everything inlines at build time — which is why only
          Inter is embedded. The SPA shell pairs it with Fraunces and JetBrains Mono
