@@ -33,6 +33,7 @@ from app.services.celebrations import (
 )
 from app.services.errors import NotFoundError
 from app.services.exercise_matching import match_exercises
+from app.services.progression import ProgressionOut, get_progression
 from app.services.timezones import local_date, local_day_bounds_utc
 
 # log_set auto-continues an open workout within this window of its last set with no
@@ -245,6 +246,8 @@ class ExerciseEntryOut:
     # this dataclass (get_workout_history, log_workout, ...) since it'd otherwise
     # be an extra query per exercise on every past workout returned.
     last_time: LastTimeOut | None = None
+    # Same get_workout_live-only rule as `last_time`.
+    progression: ProgressionOut | None = None
     target: TargetOut | None = None
     # free-exercise-db's 17-muscle taxonomy (live-workout muscle map) — empty for
     # custom exercises, which only ever get the coarse `muscle_group` (#15's vendor
@@ -1370,6 +1373,18 @@ async def get_workout_live(
     for entry in workout.exercises:
         entry.last_time = await _get_last_time(
             session, user_sub, entry.exercise_id, before_workout_id=workout.id
+        )
+        entry.progression = await get_progression(
+            session,
+            user_sub,
+            entry.exercise_id,
+            current_workout_id=workout.id,
+            current_started_at=workout.started_at,
+            current_sets=[
+                (st.weight, st.reps)
+                for st in entry.sets
+                if st.set_type == SetType.reps and not st.is_warmup
+            ],
         )
     groups = _group_exercises(workout.exercises)
     return WorkoutLiveOut(

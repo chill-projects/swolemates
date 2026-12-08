@@ -51,7 +51,14 @@ interface ExerciseEntry {
   next_time_note: string | null;
   sets: SetEntry[];
   last_time: LastTime | null;
+  /** Absent from payloads built before the field existed — treat as null. */
+  progression?: Progression | null;
   target: Target | null;
+}
+
+interface Progression {
+  status: "progressing" | "holding" | "dipped" | "plateau";
+  message: string;
 }
 
 interface Group {
@@ -269,6 +276,16 @@ function renderExercise(e: ExerciseEntry, finished: boolean): HTMLDivElement {
     lt.className = "muted last-time";
     lt.textContent = `Last time: ${formatLastTime(e.last_time)}`;
     wrap.appendChild(lt);
+  }
+
+  if (e.progression) {
+    // Re-rendered on every logged set, so it reads as live coaching: it flips from
+    // "plateau" to "progressing" the moment you beat your top set.
+    const pg = document.createElement("div");
+    pg.className = `progression progression--${e.progression.status}`;
+    pg.setAttribute("role", "status");
+    pg.textContent = e.progression.message;
+    wrap.appendChild(pg);
   }
 
   // Built ahead of the sets list (though appended after it, same as before) so the

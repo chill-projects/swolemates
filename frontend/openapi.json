@@ -585,6 +585,16 @@
             ],
             "title": "Notes"
           },
+          "progression": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProgressionOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "sets": {
             "items": {
               "$ref": "#/components/schemas/SetOut"
@@ -2382,6 +2392,30 @@
           }
         },
         "title": "ProfileUpdate",
+        "type": "object"
+      },
+      "ProgressionOut": {
+        "properties": {
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "progressing",
+              "holding",
+              "dipped",
+              "plateau"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "title": "ProgressionOut",
         "type": "object"
       },
       "PushConfigOut": {

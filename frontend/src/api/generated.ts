@@ -1233,6 +1233,7 @@ export interface components {
             next_time_note: string | null;
             /** Notes */
             notes: string | null;
+            progression?: components["schemas"]["ProgressionOut"] | null;
             /** Sets */
             sets: components["schemas"]["SetOut"][];
             /** Superset Group */
@@ -1793,6 +1794,16 @@ export interface components {
             /** Timezone */
             timezone?: string | null;
             weight_unit?: components["schemas"]["WeightUnit"] | null;
+        };
+        /** ProgressionOut */
+        ProgressionOut: {
+            /** Message */
+            message: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "progressing" | "holding" | "dipped" | "plateau";
         };
         /**
          * PushConfigOut

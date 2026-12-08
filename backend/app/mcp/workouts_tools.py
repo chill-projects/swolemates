@@ -129,6 +129,11 @@ def _exercise_payload(e: service.ExerciseEntryOut) -> dict:
             for s in e.sets
         ],
         "last_time": _last_time_payload(e.last_time),
+        "progression": (
+            {"status": e.progression.status, "message": e.progression.message}
+            if e.progression
+            else None
+        ),
         "target": _target_payload(e.target),
     }
 

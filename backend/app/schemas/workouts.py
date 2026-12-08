@@ -1,5 +1,6 @@
 from datetime import datetime
 from decimal import Decimal
+from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -95,6 +96,13 @@ class TargetOut(BaseModel):
     weight: Decimal | None
 
 
+class ProgressionOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    status: Literal["progressing", "holding", "dipped", "plateau"]
+    message: str
+
+
 class ExerciseEntryOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -106,6 +114,7 @@ class ExerciseEntryOut(BaseModel):
     sets: list[SetOut]
     superset_group: int | None = None
     last_time: LastTimeOut | None = None
+    progression: ProgressionOut | None = None
     target: TargetOut | None = None
 
 

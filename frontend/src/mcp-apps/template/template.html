@@ -15,6 +15,13 @@
       button, select, input, textarea {
         font: inherit;
       }
+      /* iOS Safari zooms the page into any focused field under 16px and doesn't zoom
+         back out — on a phone that's every weight/reps tap. Touch screens only, so
+         the compact desktop sizing below stays as designed. !important because the
+         per-field rules (e.g. input[type="number"]) out-rank this selector. */
+      @media (pointer: coarse) {
+        input, select, textarea { font-size: 16px !important; }
+      }
       :root {
         color-scheme: light dark;
         font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
